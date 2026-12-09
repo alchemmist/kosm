@@ -1,5 +1,5 @@
 build:
     go build -o bin/kosm ./cmd/kosm
 
-install: build
+install:
     go install ./cmd/kosm
