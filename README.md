@@ -6,7 +6,13 @@ Kosm is a prototype PaaS for deploying stateless HTTP services on Socrat. Run
 
 See the [initial specification](specs/22-11-2026-initial.md) for the architecture.
 
-### Deploy through the API
+### Install the CLI
+
+With Go 1.24 or newer and Make installed, run `make install` from the root of
+this repository. Add `GOBIN` (by default `$(go env GOPATH)/bin`) to your
+`PATH`, then run `kosm --help`.
+
+## Deploy through the API
 
 With the [remote deployment overlay](install-remote/SETUP.md) installed, use
 `kosm login` once per session and run `kosm deploy` in your app repository.
