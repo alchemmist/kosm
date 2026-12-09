@@ -1,11 +1,15 @@
-name: Capitalize issue titles
+name: Capitalize issue and pull request titles
 
 on:
   issues:
     types: [opened, edited]
 
+  pull_request_target:
+    types: [opened, edited]
+
 permissions:
   issues: write
+  pull-requests: write
 
 jobs:
   capitalize:
@@ -14,7 +18,7 @@ jobs:
       - uses: actions/github-script@v8
         with:
           script: |
-            const { number, title } = context.payload.issue;
+            const { number, title } = context.payload.issue ?? context.payload.pull_request;
             const updated = title.replace(/^\p{Ll}/u, letter => letter.toUpperCase());
             if (updated === title) return;
 
