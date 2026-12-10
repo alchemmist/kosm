@@ -31,7 +31,10 @@ type server struct {
 
 func main() {
 	s := server{
-		login:     api.LoginConfig{Issuer: os.Getenv("KOSM_OIDC_ISSUER"), ClientID: os.Getenv("KOSM_OIDC_CLIENT_ID")},
+		login: api.LoginConfig{
+			Issuer:   os.Getenv("KOSM_OIDC_ISSUER"),
+			ClientID: os.Getenv("KOSM_OIDC_CLIENT_ID"),
+		},
 		group:     os.Getenv("KOSM_OIDC_GROUP"),
 		namespace: os.Getenv("KOSM_NAMESPACE"),
 		registry:  strings.TrimSuffix(os.Getenv("KOSM_IMAGE_PREFIX"), "/"),
@@ -68,7 +71,9 @@ func main() {
 func (s *server) configure() error {
 	if !strings.HasPrefix(s.login.Issuer, "https://") || s.login.ClientID == "" || s.group == "" ||
 		s.namespace == "" || s.registry == "" || !strings.HasPrefix(s.builder, "tcp://") {
-		return errors.New("Configure the HTTPS OIDC issuer, client ID, group, namespace, registry and TCP BuildKit endpoint")
+		return errors.New(
+			"Configure the HTTPS OIDC issuer, client ID, group, namespace, registry and TCP BuildKit endpoint",
+		)
 	}
 
 	var err error
@@ -84,7 +89,9 @@ func (s *server) configure() error {
 	if err != nil {
 		return err
 	}
-	s.verifier = s.provider.Verifier(&oidc.Config{ClientID: s.login.ClientID, SupportedSigningAlgs: []string{oidc.RS256}})
+	s.verifier = s.provider.Verifier(
+		&oidc.Config{ClientID: s.login.ClientID, SupportedSigningAlgs: []string{oidc.RS256}},
+	)
 	return nil
 }
 

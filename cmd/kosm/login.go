@@ -71,7 +71,9 @@ func login(ctx context.Context, endpoint string) error {
 	if err := client.json(ctx, http.MethodGet, "/v1/session", nil, nil); err != nil {
 		return err
 	}
-	if err := saveSession(session{Endpoint: endpoint, AccessToken: token.AccessToken, Expiry: token.Expiry}); err != nil {
+	if err := saveSession(
+		session{Endpoint: endpoint, AccessToken: token.AccessToken, Expiry: token.Expiry},
+	); err != nil {
 		return err
 	}
 
@@ -168,7 +170,7 @@ func saveSession(current session) error {
 		return err
 	}
 	dir := filepath.Dir(path)
-	if err := os.MkdirAll(dir, 0700); err != nil {
+	if err := os.MkdirAll(dir, 0o700); err != nil {
 		return err
 	}
 	file, err := os.CreateTemp(dir, "session-")
