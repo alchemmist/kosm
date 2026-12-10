@@ -130,14 +130,15 @@ func (s server) logs(w http.ResponseWriter, r *http.Request) {
 	listCtx, listCancel := context.WithTimeout(r.Context(), 15*time.Second)
 	defer listCancel()
 	query := url.Values{"labelSelector": {api.OwnerLabel + "=" + service.Metadata.UID}}
-	if err := s.client.DoContext(
+	err = s.client.DoContext(
 		listCtx,
 		http.MethodGet,
 		base+"?"+query.Encode(),
 		"",
 		nil,
 		&pods,
-	); err != nil {
+	)
+	if err != nil {
 		kubeError(w, err)
 		return
 	}

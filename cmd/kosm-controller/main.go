@@ -99,13 +99,18 @@ func (c controller) reconcile(path string, service api.Service) error {
 		"metadata": object{"resourceVersion": service.Metadata.ResourceVersion},
 		"status":   status,
 	}
-	return c.client.Do(
+
+	err := c.client.Do(
 		http.MethodPatch,
 		path+"/"+service.Metadata.Name+"/status",
 		"application/merge-patch+json",
-		patch,
-		nil,
+		patch, nil,
 	)
+	if err != nil {
+		return fmt.Errorf("update service status: %w", err)
+	}
+
+	return nil
 }
 
 func (c controller) rollout(service api.Service, host string) (string, string) {
@@ -118,31 +123,34 @@ func (c controller) rollout(service api.Service, host string) (string, string) {
 	base := "/namespaces/" + c.namespace
 	var deployment deploymentState
 
-	if err := c.apply(
+	err := c.apply(
 		"/apis/apps/v1"+base+"/deployments",
 		name,
 		service,
 		c.deployment(service),
 		&deployment,
-	); err != nil {
+	)
+	if err != nil {
 		return "Failed", err.Error()
 	}
-	if err := c.apply(
+	err = c.apply(
 		"/api/v1"+base+"/services",
 		name,
 		service,
 		serviceObject(service),
 		nil,
-	); err != nil {
+	)
+	if err != nil {
 		return "Failed", err.Error()
 	}
-	if err := c.apply(
+	err = c.apply(
 		"/apis/networking.k8s.io/v1"+base+"/ingresses",
 		name,
 		service,
 		c.ingress(name, host),
 		nil,
-	); err != nil {
+	)
+	if err != nil {
 		return "Failed", err.Error()
 	}
 

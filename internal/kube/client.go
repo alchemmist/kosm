@@ -41,13 +41,17 @@ func InCluster() (*Client, error) {
 		return nil, fmt.Errorf("invalid Kubernetes service account CA")
 	}
 
-	transport := &http.Transport{
-		TLSClientConfig: &tls.Config{RootCAs: roots, MinVersion: tls.VersionTLS12},
-	}
+	var transport http.Transport
+	var tlsConfig tls.Config
+	tlsConfig.RootCAs = roots
+	tlsConfig.MinVersion = tls.VersionTLS12
+	transport.TLSClientConfig = &tlsConfig
 
 	return &Client{
 		http: &http.Client{
-			Transport:     transport,
+			Jar:           nil,
+			Timeout:       0,
+			Transport:     &transport,
 			CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse },
 		},
 		baseURL: "https://kubernetes.default.svc",

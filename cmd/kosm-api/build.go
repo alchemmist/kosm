@@ -82,7 +82,7 @@ func (s server) buildImage(ctx context.Context, dir, source, repository string) 
 		return "", err
 	}
 	metadata := filepath.Join(dir, "metadata.json")
-	command := exec.CommandContext(
+	command := exec.CommandContext( // #nosec G204 -- buildctl is fixed; options and their values are separate arguments.
 		ctx,
 		"buildctl",
 		"--addr",

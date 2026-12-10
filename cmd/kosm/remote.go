@@ -73,6 +73,9 @@ func (c remoteClient) request(
 	request.Header.Set("Content-Type", kind)
 
 	client := http.Client{
+		Transport:     nil,
+		Jar:           nil,
+		Timeout:       0,
 		CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse },
 	}
 	response, err := client.Do(request)
@@ -82,6 +85,7 @@ func (c remoteClient) request(
 	if response.StatusCode >= 300 {
 		defer response.Body.Close()
 		message, _ := io.ReadAll(io.LimitReader(response.Body, 4096))
+
 		return nil, &remoteError{
 			code:    response.StatusCode,
 			message: string(bytes.TrimSpace(message)),

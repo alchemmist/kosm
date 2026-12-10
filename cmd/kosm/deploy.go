@@ -55,13 +55,14 @@ func (c cli) applyAndWait(
 		requestCtx, cancel := context.WithTimeout(ctx, 15*time.Second)
 		defer cancel()
 		release := api.ReleaseRequest{Spec: spec, ResourceVersion: metadata.ResourceVersion}
-		if err := c.remote.json(
+		err := c.remote.json(
 			requestCtx,
 			http.MethodPut,
 			c.remotePath(),
 			release,
 			&service,
-		); err != nil {
+		)
+		if err != nil {
 			return err
 		}
 		return c.wait(ctx, service, timeout)
@@ -77,7 +78,7 @@ func (c cli) applyAndWait(
 		return err
 	}
 
-	command := exec.CommandContext(
+	command := exec.CommandContext( // #nosec G204 -- kubectl is fixed; the namespace is a separate option value.
 		ctx,
 		"kubectl",
 		"-n",
@@ -125,7 +126,7 @@ func (c cli) build(ctx context.Context) (string, error) {
 	metadata := dir + "/metadata.json"
 
 	fmt.Printf("Building and pushing %s\n", tag)
-	if err := stream(
+	err = stream(
 		ctx,
 		"docker",
 		"buildx",
@@ -138,7 +139,8 @@ func (c cli) build(ctx context.Context) (string, error) {
 		"--metadata-file",
 		metadata,
 		".",
-	); err != nil {
+	)
+	if err != nil {
 		return "", err
 	}
 
@@ -166,6 +168,7 @@ func (c cli) rollback(ctx context.Context, service api.Service, timeout time.Dur
 	}
 
 	metadata := api.Metadata{
+		UID: "", Generation: 0, DeletionTimestamp: nil,
 		Name:            service.Metadata.Name,
 		ResourceVersion: service.Metadata.ResourceVersion,
 	}
@@ -184,7 +187,7 @@ func (c cli) wait(ctx context.Context, target api.Service, timeout time.Duration
 		service, err := c.get(waitCtx)
 		if waitCtx.Err() != nil {
 			return fmt.Errorf(
-				"Stopped waiting for %s (%s): %w",
+				"stopped waiting for %s (%s): %w",
 				target.Metadata.Name,
 				previous,
 				waitCtx.Err(),
@@ -223,7 +226,7 @@ func (c cli) wait(ctx context.Context, target api.Service, timeout time.Duration
 		select {
 		case <-waitCtx.Done():
 			return fmt.Errorf(
-				"Stopped waiting for %s (%s): %w",
+				"stopped waiting for %s (%s): %w",
 				target.Metadata.Name,
 				previous,
 				waitCtx.Err(),

@@ -1,6 +1,7 @@
 package main
 
 import (
+	"fmt"
 	"net/http"
 
 	"github.com/markmelix/kosm/internal/api"
@@ -40,13 +41,18 @@ func (c controller) apply(
 		"controller": true,
 	}}
 
-	return c.client.Do(
+	err := c.client.Do(
 		http.MethodPatch,
 		path+"/"+name+"?fieldManager=kosm-controller",
 		"application/apply-patch+yaml",
 		resource,
 		result,
 	)
+	if err != nil {
+		return fmt.Errorf("apply %s: %w", name, err)
+	}
+
+	return nil
 }
 
 func (c controller) deployment(service api.Service) object {

@@ -162,6 +162,7 @@ func (c cli) serviceCommand(ctx context.Context, command string, service api.Ser
 			_, err = io.Copy(os.Stdout, body)
 			return err
 		}
+
 		return stream(
 			ctx,
 			"kubectl",
@@ -188,6 +189,7 @@ func (c cli) serviceCommand(ctx context.Context, command string, service api.Ser
 		if c.remote != nil {
 			return c.remoteDestroy(ctx)
 		}
+
 		return stream(
 			ctx,
 			"kubectl",

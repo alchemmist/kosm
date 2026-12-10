@@ -33,9 +33,7 @@ func TestSandboxAuthorization(t *testing.T) {
 		verifier: oidc.NewVerifier(
 			issuer,
 			&oidc.StaticKeySet{PublicKeys: []crypto.PublicKey{&key.PublicKey}},
-			&oidc.Config{
-				ClientID: audience, SupportedSigningAlgs: []string{oidc.RS256},
-			},
+			verifierConfig(audience),
 		),
 	}
 	handler := s.authorize(func(w http.ResponseWriter, _ *http.Request) {
