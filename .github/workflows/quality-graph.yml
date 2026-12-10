@@ -39,7 +39,7 @@ jobs:
           adapter: exit-code
           report-path: ''
           command-outcome: ${{ steps.quality-command.outcome }}
-          graph-digest: 59733f1042aa6ba8b1e206a4bde56ac087c2bdfc2a370c18a90ec1a585a3a2e8
+          graph-digest: c2a8b66c36c66383a32be64fe5076543013601f49a96ff75c84ffe4adf1756dd
           approval-findings: 'true'
           approval-files: 'false'
           approval-node: 'false'
@@ -86,7 +86,7 @@ jobs:
           adapter: exit-code
           report-path: ''
           command-outcome: ${{ steps.quality-command.outcome }}
-          graph-digest: 59733f1042aa6ba8b1e206a4bde56ac087c2bdfc2a370c18a90ec1a585a3a2e8
+          graph-digest: c2a8b66c36c66383a32be64fe5076543013601f49a96ff75c84ffe4adf1756dd
           approval-findings: 'true'
           approval-files: 'false'
           approval-node: 'false'
@@ -135,7 +135,7 @@ jobs:
           adapter: exit-code
           report-path: ''
           command-outcome: ${{ steps.quality-command.outcome }}
-          graph-digest: 59733f1042aa6ba8b1e206a4bde56ac087c2bdfc2a370c18a90ec1a585a3a2e8
+          graph-digest: c2a8b66c36c66383a32be64fe5076543013601f49a96ff75c84ffe4adf1756dd
           approval-findings: 'true'
           approval-files: 'false'
           approval-node: 'false'
@@ -148,6 +148,55 @@ jobs:
           if-no-files-found: error
           retention-days: 7
       - name: Enforce Go tests result
+        if: always()
+        shell: bash
+        env:
+          EXIT_CODE: ${{ steps.quality-result.outputs.exit-code }}
+        run: exit "${EXIT_CODE:-2}"
+    needs:
+      - graph-entry
+  format:
+    name: Go formatting
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: 'false'
+          fetch-depth: '0'
+      - uses: extractions/setup-just@v3
+      - uses: actions/setup-go@v7
+        with:
+          go-version: 1.26.10
+      - run: just fmt-check
+        name: Run Go formatting
+        id: quality-command
+        continue-on-error: true
+      - name: Collect Go formatting result
+        id: quality-result
+        if: always()
+        uses: alchemmist/quality-graph@58ca63b00c07e55ae4c7de0aac4669327269b2be
+        with:
+          operation: collect
+          node-id: format
+          title: Go formatting
+          adapter: exit-code
+          report-path: ''
+          command-outcome: ${{ steps.quality-command.outcome }}
+          graph-digest: c2a8b66c36c66383a32be64fe5076543013601f49a96ff75c84ffe4adf1756dd
+          approval-findings: 'true'
+          approval-files: 'false'
+          approval-node: 'false'
+      - name: Upload Go formatting result
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: quality-result-format-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/quality-graph/format.json
+          if-no-files-found: error
+          retention-days: 7
+      - name: Enforce Go formatting result
         if: always()
         shell: bash
         env:

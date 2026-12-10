@@ -40,3 +40,8 @@ nodes:
     profile: go
     needs: [graph-entry]
     run: just test
+  format:
+    title: Go formatting
+    profile: go
+    needs: [graph-entry]
+    run: just fmt-check

@@ -140,8 +140,9 @@ desired configuration and the two most recent successful configurations.
 
 ### Quality checks
 
-The Quality Graph declaration in `qg.yaml` runs graph validation first, then Go lint
-and Go tests independently. Run `just test` to test all Go packages locally. With `just` and `uv` installed, run `just qg generate`
+The Quality Graph declaration in `qg.yaml` runs graph validation first, then runs Go formatting, lint,
+and tests independently. Use `just fmt-check` to check formatting without writing
+files or `just fmt` to apply the configured formatters. Run `just test` to test all Go packages locally. With `just` and `uv` installed, run `just qg generate`
 after editing the graph and commit the generated files. Use `just qg validate`
 to check for drift. Run `just lint` to reproduce the CI lint check with the pinned Go toolchain. The pinned golangci-lint configuration checks new findings against
 a fixed pre-rollout commit so existing debt does not block unrelated changes.

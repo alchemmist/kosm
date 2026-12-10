@@ -6,7 +6,7 @@
     ]
   },
   "defaultBranch": "main",
-  "graphDigest": "59733f1042aa6ba8b1e206a4bde56ac087c2bdfc2a370c18a90ec1a585a3a2e8",
+  "graphDigest": "c2a8b66c36c66383a32be64fe5076543013601f49a96ff75c84ffe4adf1756dd",
   "graphVersion": 0,
   "labels": {
     "enabled": false
@@ -88,6 +88,32 @@
         "run": "just test"
       },
       "title": "Go tests"
+    },
+    {
+      "env": {},
+      "id": "format",
+      "needs": [
+        "graph-entry"
+      ],
+      "policy": {
+        "approvals": {
+          "files": false,
+          "findings": true,
+          "node": false
+        },
+        "blocking": true,
+        "blockingSeverities": [
+          "error"
+        ]
+      },
+      "profile": "go",
+      "result": {
+        "adapter": "exit-code"
+      },
+      "step": {
+        "run": "just fmt-check"
+      },
+      "title": "Go formatting"
     }
   ],
   "profiles": {
