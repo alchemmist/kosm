@@ -38,10 +38,13 @@ jobs:
           adapter: exit-code
           report-path: ''
           command-outcome: ${{ steps.quality-command.outcome }}
-          graph-digest: 59733f1042aa6ba8b1e206a4bde56ac087c2bdfc2a370c18a90ec1a585a3a2e8
-          approval-findings: 'true'
+          graph-digest: 5abd83889c308eb6eba0cd344d933a30f32276ba368ffb5adef288dacc86f3a3
+          approval-findings: 'false'
           approval-files: 'false'
           approval-node: 'false'
+          flow-id: main
+          operation-id: graph-entry
+          presentation: none
       - name: Upload Validate quality graph result
         if: always()
         uses: actions/upload-artifact@v7
@@ -56,6 +59,12 @@ jobs:
         env:
           EXIT_CODE: ${{ steps.quality-result.outputs.exit-code }}
         run: exit "${EXIT_CODE:-2}"
+    env:
+      QG_FLOW_ID: main
+      QG_OPERATION_ID: graph-entry
+      QG_NODE_ID: graph-entry
+      QG_NODE_TITLE: Validate quality graph
+      QG_GRAPH_DIGEST: 5abd83889c308eb6eba0cd344d933a30f32276ba368ffb5adef288dacc86f3a3
   lint:
     name: Go lint
     runs-on: ubuntu-latest
@@ -85,10 +94,13 @@ jobs:
           adapter: exit-code
           report-path: ''
           command-outcome: ${{ steps.quality-command.outcome }}
-          graph-digest: 59733f1042aa6ba8b1e206a4bde56ac087c2bdfc2a370c18a90ec1a585a3a2e8
-          approval-findings: 'true'
+          graph-digest: 5abd83889c308eb6eba0cd344d933a30f32276ba368ffb5adef288dacc86f3a3
+          approval-findings: 'false'
           approval-files: 'false'
           approval-node: 'false'
+          flow-id: main
+          operation-id: lint
+          presentation: none
       - name: Upload Go lint result
         if: always()
         uses: actions/upload-artifact@v7
@@ -105,6 +117,12 @@ jobs:
         run: exit "${EXIT_CODE:-2}"
     needs:
       - graph-entry
+    env:
+      QG_FLOW_ID: main
+      QG_OPERATION_ID: lint
+      QG_NODE_ID: lint
+      QG_NODE_TITLE: Go lint
+      QG_GRAPH_DIGEST: 5abd83889c308eb6eba0cd344d933a30f32276ba368ffb5adef288dacc86f3a3
   test:
     name: Go tests
     runs-on: ubuntu-latest
@@ -134,10 +152,13 @@ jobs:
           adapter: exit-code
           report-path: ''
           command-outcome: ${{ steps.quality-command.outcome }}
-          graph-digest: 59733f1042aa6ba8b1e206a4bde56ac087c2bdfc2a370c18a90ec1a585a3a2e8
-          approval-findings: 'true'
+          graph-digest: 5abd83889c308eb6eba0cd344d933a30f32276ba368ffb5adef288dacc86f3a3
+          approval-findings: 'false'
           approval-files: 'false'
           approval-node: 'false'
+          flow-id: main
+          operation-id: test
+          presentation: none
       - name: Upload Go tests result
         if: always()
         uses: actions/upload-artifact@v7
@@ -154,3 +175,9 @@ jobs:
         run: exit "${EXIT_CODE:-2}"
     needs:
       - graph-entry
+    env:
+      QG_FLOW_ID: main
+      QG_OPERATION_ID: test
+      QG_NODE_ID: test
+      QG_NODE_TITLE: Go tests
+      QG_GRAPH_DIGEST: 5abd83889c308eb6eba0cd344d933a30f32276ba368ffb5adef288dacc86f3a3
