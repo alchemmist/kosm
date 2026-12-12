@@ -38,10 +38,13 @@ jobs:
           adapter: exit-code
           report-path: ''
           command-outcome: ${{ steps.quality-command.outcome }}
-          graph-digest: c2a8b66c36c66383a32be64fe5076543013601f49a96ff75c84ffe4adf1756dd
-          approval-findings: 'true'
+          graph-digest: 2dd678d809713216b520574536eef263e55c03cfef23a9cd8aa58ace496aa164
+          approval-findings: 'false'
           approval-files: 'false'
           approval-node: 'false'
+          flow-id: main
+          operation-id: graph-entry
+          presentation: none
       - name: Upload Validate quality graph result
         if: always()
         uses: actions/upload-artifact@v7
@@ -56,6 +59,12 @@ jobs:
         env:
           EXIT_CODE: ${{ steps.quality-result.outputs.exit-code }}
         run: exit "${EXIT_CODE:-2}"
+    env:
+      QG_FLOW_ID: main
+      QG_OPERATION_ID: graph-entry
+      QG_NODE_ID: graph-entry
+      QG_NODE_TITLE: Validate quality graph
+      QG_GRAPH_DIGEST: 2dd678d809713216b520574536eef263e55c03cfef23a9cd8aa58ace496aa164
   lint:
     name: Go lint
     runs-on: ubuntu-latest
@@ -85,10 +94,13 @@ jobs:
           adapter: exit-code
           report-path: ''
           command-outcome: ${{ steps.quality-command.outcome }}
-          graph-digest: c2a8b66c36c66383a32be64fe5076543013601f49a96ff75c84ffe4adf1756dd
-          approval-findings: 'true'
+          graph-digest: 2dd678d809713216b520574536eef263e55c03cfef23a9cd8aa58ace496aa164
+          approval-findings: 'false'
           approval-files: 'false'
           approval-node: 'false'
+          flow-id: main
+          operation-id: lint
+          presentation: none
       - name: Upload Go lint result
         if: always()
         uses: actions/upload-artifact@v7
@@ -105,6 +117,12 @@ jobs:
         run: exit "${EXIT_CODE:-2}"
     needs:
       - graph-entry
+    env:
+      QG_FLOW_ID: main
+      QG_OPERATION_ID: lint
+      QG_NODE_ID: lint
+      QG_NODE_TITLE: Go lint
+      QG_GRAPH_DIGEST: 2dd678d809713216b520574536eef263e55c03cfef23a9cd8aa58ace496aa164
   test:
     name: Go tests
     runs-on: ubuntu-latest
@@ -134,10 +152,13 @@ jobs:
           adapter: exit-code
           report-path: ''
           command-outcome: ${{ steps.quality-command.outcome }}
-          graph-digest: c2a8b66c36c66383a32be64fe5076543013601f49a96ff75c84ffe4adf1756dd
-          approval-findings: 'true'
+          graph-digest: 2dd678d809713216b520574536eef263e55c03cfef23a9cd8aa58ace496aa164
+          approval-findings: 'false'
           approval-files: 'false'
           approval-node: 'false'
+          flow-id: main
+          operation-id: test
+          presentation: none
       - name: Upload Go tests result
         if: always()
         uses: actions/upload-artifact@v7
@@ -154,6 +175,12 @@ jobs:
         run: exit "${EXIT_CODE:-2}"
     needs:
       - graph-entry
+    env:
+      QG_FLOW_ID: main
+      QG_OPERATION_ID: test
+      QG_NODE_ID: test
+      QG_NODE_TITLE: Go tests
+      QG_GRAPH_DIGEST: 2dd678d809713216b520574536eef263e55c03cfef23a9cd8aa58ace496aa164
   format:
     name: Go formatting
     runs-on: ubuntu-latest
@@ -183,10 +210,13 @@ jobs:
           adapter: exit-code
           report-path: ''
           command-outcome: ${{ steps.quality-command.outcome }}
-          graph-digest: c2a8b66c36c66383a32be64fe5076543013601f49a96ff75c84ffe4adf1756dd
-          approval-findings: 'true'
+          graph-digest: 2dd678d809713216b520574536eef263e55c03cfef23a9cd8aa58ace496aa164
+          approval-findings: 'false'
           approval-files: 'false'
           approval-node: 'false'
+          flow-id: main
+          operation-id: format
+          presentation: none
       - name: Upload Go formatting result
         if: always()
         uses: actions/upload-artifact@v7
@@ -203,3 +233,9 @@ jobs:
         run: exit "${EXIT_CODE:-2}"
     needs:
       - graph-entry
+    env:
+      QG_FLOW_ID: main
+      QG_OPERATION_ID: format
+      QG_NODE_ID: format
+      QG_NODE_TITLE: Go formatting
+      QG_GRAPH_DIGEST: 2dd678d809713216b520574536eef263e55c03cfef23a9cd8aa58ace496aa164
