@@ -87,6 +87,11 @@ operations:
     profile: node
     run: just lint-yaml fmt-yaml-check
 
+  toml-check:
+    title: TOML lint and formatting
+    profile: graph
+    run: just lint-toml fmt-toml-check
+
   release-graph-entry:
     title: Validate quality graph
     profile: release-graph
@@ -132,6 +137,7 @@ flows:
       lint: { needs: [graph-entry] }
       test: { needs: [graph-entry] }
       format: { needs: [graph-entry] }
+      toml-check: { needs: [graph-entry] }
       yaml-check: { needs: [graph-entry] }
       md-check: { needs: [graph-entry] }
       shell-check: { needs: [graph-entry] }
@@ -146,6 +152,7 @@ flows:
       lint: { needs: [graph-entry] }
       test: { needs: [graph-entry] }
       format: { needs: [graph-entry] }
+      toml-check: { needs: [graph-entry] }
       yaml-check: { needs: [graph-entry] }
       md-check: { needs: [graph-entry] }
       shell-check: { needs: [graph-entry] }

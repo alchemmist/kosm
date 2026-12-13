@@ -41,13 +41,15 @@ Then authorize with `kosm login` and run `kosm deploy` to deploy your service.
 - Squash and merge with an empty body and a PR suffix, as in
   `add deployment logs (#42)`. Delete the source branch from `origin`.
 
-Run `just build` to build all Go packages, or `just build-cli` to write the CLI binary to `bin/kosm`. Run `just test`, `just lint`, and `just fmt-check` locally. Use `just fmt` to apply all configured formatters. Run `just lint-shell` to lint Shell files. Run `just lint-md` to lint Markdown files. Run `just lint-yaml` to lint YAML files.
+Run `just build` to build all Go packages, or `just build-cli` to write the CLI binary to `bin/kosm`. Run `just test`, `just lint`, and `just fmt-check` locally. Use `just fmt` to apply all configured formatters. Run `just lint-shell` to lint Shell files. Run `just lint-md` to lint Markdown files. Run `just lint-yaml` to lint YAML files. Run `just lint-toml` to lint TOML files.
 
 Shell checks use uv to run pinned versions of ShellCheck and shfmt.
 
 Markdown checks use Node.js 24 and npm.
 
 YAML checks use Node.js 24, npm, and uv. Quality Graph validates its generated workflows separately.
+
+TOML checks use uv to run a pinned version of Taplo.
 
 If you edit `qg.yaml`, regenerate the CI files with `just qg generate` and check them with `just qg validate`.
 

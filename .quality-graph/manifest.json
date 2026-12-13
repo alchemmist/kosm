@@ -56,6 +56,14 @@
         },
         {
           "checkpoint": {},
+          "id": "toml-check",
+          "needs": [
+            "graph-entry"
+          ],
+          "operation": "toml-check"
+        },
+        {
+          "checkpoint": {},
           "id": "yaml-check",
           "needs": [
             "graph-entry"
@@ -182,6 +190,14 @@
         },
         {
           "checkpoint": {},
+          "id": "toml-check",
+          "needs": [
+            "graph-entry"
+          ],
+          "operation": "toml-check"
+        },
+        {
+          "checkpoint": {},
           "id": "yaml-check",
           "needs": [
             "graph-entry"
@@ -209,7 +225,7 @@
       "trigger": "pull-request"
     }
   },
-  "graphDigest": "219ba7cceb711658c3fa6674ba593e70a908a3c036c6a5841f79a65f7a52e9be",
+  "graphDigest": "31e0175d3e75520253da1a6dd705a13e8a0706d59e75d4e671a072a51534c271",
   "graphVersion": 0,
   "labels": {
     "enabled": false
@@ -528,6 +544,30 @@
         "run": "just test"
       },
       "title": "Go tests"
+    },
+    "toml-check": {
+      "diffOnly": false,
+      "env": {},
+      "id": "toml-check",
+      "policy": {
+        "approvals": {
+          "files": false,
+          "findings": true,
+          "node": false
+        },
+        "blocking": true,
+        "blockingSeverities": [
+          "error"
+        ]
+      },
+      "profile": "graph",
+      "result": {
+        "adapter": "exit-code"
+      },
+      "step": {
+        "run": "just lint-toml fmt-toml-check"
+      },
+      "title": "TOML lint and formatting"
     },
     "yaml-check": {
       "diffOnly": false,
