@@ -56,6 +56,14 @@
         },
         {
           "checkpoint": {},
+          "id": "md-check",
+          "needs": [
+            "graph-entry"
+          ],
+          "operation": "md-check"
+        },
+        {
+          "checkpoint": {},
           "id": "shell-check",
           "needs": [
             "graph-entry"
@@ -166,6 +174,14 @@
         },
         {
           "checkpoint": {},
+          "id": "md-check",
+          "needs": [
+            "graph-entry"
+          ],
+          "operation": "md-check"
+        },
+        {
+          "checkpoint": {},
           "id": "shell-check",
           "needs": [
             "graph-entry"
@@ -177,7 +193,7 @@
       "trigger": "pull-request"
     }
   },
-  "graphDigest": "f42be9b2e27a8d1f8685087f618f78c1a23a1c333b5534998bdbe5d73d3b399d",
+  "graphDigest": "5ea611a8de737410e553c985a348999963d4b87bcd9c961af9977ae02a0ff1df",
   "graphVersion": 0,
   "labels": {
     "enabled": false
@@ -316,6 +332,30 @@
         "run": "just lint"
       },
       "title": "Go lint"
+    },
+    "md-check": {
+      "diffOnly": false,
+      "env": {},
+      "id": "md-check",
+      "policy": {
+        "approvals": {
+          "files": false,
+          "findings": true,
+          "node": false
+        },
+        "blocking": true,
+        "blockingSeverities": [
+          "error"
+        ]
+      },
+      "profile": "node",
+      "result": {
+        "adapter": "exit-code"
+      },
+      "step": {
+        "run": "just lint-md fmt-md-check"
+      },
+      "title": "Markdown lint and formatting"
     },
     "release-graph-entry": {
       "diffOnly": false,
@@ -541,6 +581,35 @@
         },
         {
           "uses": "astral-sh/setup-uv@v10.4.0"
+        }
+      ]
+    },
+    "node": {
+      "env": {},
+      "permissions": {
+        "contents": "read"
+      },
+      "runner": "ubuntu-latest",
+      "services": {},
+      "setup": [
+        {
+          "uses": "actions/checkout@v7",
+          "with": {
+            "fetch-depth": "0",
+            "persist-credentials": "false"
+          }
+        },
+        {
+          "uses": "extractions/setup-just@v3"
+        },
+        {
+          "uses": "astral-sh/setup-uv@v10.4.0"
+        },
+        {
+          "uses": "actions/setup-node@v6",
+          "with": {
+            "node-version": "24"
+          }
         }
       ]
     },

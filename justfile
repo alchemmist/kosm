@@ -31,12 +31,12 @@ lint:
 test:
     go test ./...
 
-fmt: fmt-go fmt-shell
+fmt: fmt-go fmt-shell fmt-md
 
 fmt-go:
     {{golangci}} fmt ./...
 
-fmt-check: fmt-go-check fmt-shell-check
+fmt-check: fmt-go-check fmt-shell-check fmt-md-check
 
 fmt-go-check:
     {{golangci}} fmt --diff ./...
@@ -49,6 +49,15 @@ fmt-shell:
 
 fmt-shell-check:
     uvx --from shfmt-py==4.3.0 shfmt -i 2 -ci -d .
+
+lint-md:
+    npx --yes markdownlint-cli@0.50.1 --dot --ignore-path .gitignore "**/*.md"
+
+fmt-md:
+    npx --yes prettier@3.10.2 --write "**/*.md"
+
+fmt-md-check:
+    npx --yes prettier@3.10.2 --check "**/*.md"
 
 release-patch:
     bash scripts/release.sh tag patch

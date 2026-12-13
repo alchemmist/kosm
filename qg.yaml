@@ -25,6 +25,12 @@ profiles:
       - uses: actions/setup-go@v7
         with:
           go-version: '1.26.10'
+  node:
+    extends: graph
+    setup:
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
   release-default:
     runner: ubuntu-latest
     setup:
@@ -71,6 +77,11 @@ operations:
     profile: graph
     run: just lint-shell fmt-shell-check
 
+  md-check:
+    title: Markdown lint and formatting
+    profile: node
+    run: just lint-md fmt-md-check
+
   release-graph-entry:
     title: Validate quality graph
     profile: release-graph
@@ -116,6 +127,7 @@ flows:
       lint: {needs: [graph-entry]}
       test: {needs: [graph-entry]}
       format: {needs: [graph-entry]}
+      md-check: {needs: [graph-entry]}
       shell-check: {needs: [graph-entry]}
   main:
     trigger:
@@ -128,6 +140,7 @@ flows:
       lint: {needs: [graph-entry]}
       test: {needs: [graph-entry]}
       format: {needs: [graph-entry]}
+      md-check: {needs: [graph-entry]}
       shell-check: {needs: [graph-entry]}
   release:
     trigger:
