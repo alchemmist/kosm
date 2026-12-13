@@ -40,6 +40,14 @@
         },
         {
           "checkpoint": {},
+          "id": "dockerfile-lint",
+          "needs": [
+            "graph-entry"
+          ],
+          "operation": "dockerfile-lint"
+        },
+        {
+          "checkpoint": {},
           "id": "lint",
           "needs": [
             "graph-entry"
@@ -53,6 +61,14 @@
             "graph-entry"
           ],
           "operation": "test"
+        },
+        {
+          "checkpoint": {},
+          "id": "integration",
+          "needs": [
+            "graph-entry"
+          ],
+          "operation": "integration"
         },
         {
           "checkpoint": {},
@@ -190,6 +206,14 @@
         },
         {
           "checkpoint": {},
+          "id": "dockerfile-lint",
+          "needs": [
+            "graph-entry"
+          ],
+          "operation": "dockerfile-lint"
+        },
+        {
+          "checkpoint": {},
           "id": "lint",
           "needs": [
             "graph-entry"
@@ -203,6 +227,14 @@
             "graph-entry"
           ],
           "operation": "test"
+        },
+        {
+          "checkpoint": {},
+          "id": "integration",
+          "needs": [
+            "graph-entry"
+          ],
+          "operation": "integration"
         },
         {
           "checkpoint": {},
@@ -257,7 +289,7 @@
       "trigger": "pull-request"
     }
   },
-  "graphDigest": "501d9ad3aceb55398da090ef4f493147e5293b62d8ffab3186e025ee235e8af2",
+  "graphDigest": "3b6de1401e20a31fd2cd7b4d7b15c189ae664e15c9333098a7e52ed0733de53d",
   "graphVersion": 0,
   "labels": {
     "enabled": false
@@ -287,6 +319,30 @@
         "run": "just build"
       },
       "title": "Go build"
+    },
+    "dockerfile-lint": {
+      "diffOnly": false,
+      "env": {},
+      "id": "dockerfile-lint",
+      "policy": {
+        "approvals": {
+          "files": false,
+          "findings": true,
+          "node": false
+        },
+        "blocking": true,
+        "blockingSeverities": [
+          "error"
+        ]
+      },
+      "profile": "graph",
+      "result": {
+        "adapter": "exit-code"
+      },
+      "step": {
+        "run": "just lint-dockerfile"
+      },
+      "title": "Dockerfile lint"
     },
     "draft": {
       "diffOnly": false,
@@ -372,6 +428,30 @@
         "run": "just qg validate"
       },
       "title": "Validate quality graph"
+    },
+    "integration": {
+      "diffOnly": false,
+      "env": {},
+      "id": "integration",
+      "policy": {
+        "approvals": {
+          "files": false,
+          "findings": true,
+          "node": false
+        },
+        "blocking": true,
+        "blockingSeverities": [
+          "error"
+        ]
+      },
+      "profile": "go",
+      "result": {
+        "adapter": "exit-code"
+      },
+      "step": {
+        "run": "just test-integration"
+      },
+      "title": "Kubernetes integration tests"
     },
     "kustomize": {
       "diffOnly": false,
