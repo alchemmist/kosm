@@ -56,6 +56,14 @@
         },
         {
           "checkpoint": {},
+          "id": "yaml-check",
+          "needs": [
+            "graph-entry"
+          ],
+          "operation": "yaml-check"
+        },
+        {
+          "checkpoint": {},
           "id": "md-check",
           "needs": [
             "graph-entry"
@@ -174,6 +182,14 @@
         },
         {
           "checkpoint": {},
+          "id": "yaml-check",
+          "needs": [
+            "graph-entry"
+          ],
+          "operation": "yaml-check"
+        },
+        {
+          "checkpoint": {},
           "id": "md-check",
           "needs": [
             "graph-entry"
@@ -193,7 +209,7 @@
       "trigger": "pull-request"
     }
   },
-  "graphDigest": "5ea611a8de737410e553c985a348999963d4b87bcd9c961af9977ae02a0ff1df",
+  "graphDigest": "219ba7cceb711658c3fa6674ba593e70a908a3c036c6a5841f79a65f7a52e9be",
   "graphVersion": 0,
   "labels": {
     "enabled": false
@@ -512,6 +528,30 @@
         "run": "just test"
       },
       "title": "Go tests"
+    },
+    "yaml-check": {
+      "diffOnly": false,
+      "env": {},
+      "id": "yaml-check",
+      "policy": {
+        "approvals": {
+          "files": false,
+          "findings": true,
+          "node": false
+        },
+        "blocking": true,
+        "blockingSeverities": [
+          "error"
+        ]
+      },
+      "profile": "node",
+      "result": {
+        "adapter": "exit-code"
+      },
+      "step": {
+        "run": "just lint-yaml fmt-yaml-check"
+      },
+      "title": "YAML lint and formatting"
     }
   },
   "profiles": {

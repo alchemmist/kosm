@@ -31,12 +31,12 @@ lint:
 test:
     go test ./...
 
-fmt: fmt-go fmt-shell fmt-md
+fmt: fmt-go fmt-shell fmt-md fmt-yaml
 
 fmt-go:
     {{golangci}} fmt ./...
 
-fmt-check: fmt-go-check fmt-shell-check fmt-md-check
+fmt-check: fmt-go-check fmt-shell-check fmt-md-check fmt-yaml-check
 
 fmt-go-check:
     {{golangci}} fmt --diff ./...
@@ -58,6 +58,15 @@ fmt-md:
 
 fmt-md-check:
     npx --yes prettier@3.10.2 --check "**/*.md"
+
+lint-yaml:
+    uvx yamllint==1.38.0 .
+
+fmt-yaml:
+    npx --yes prettier@3.10.2 --write "**/*.{yaml,yml}"
+
+fmt-yaml-check:
+    npx --yes prettier@3.10.2 --check "**/*.{yaml,yml}"
 
 release-patch:
     bash scripts/release.sh tag patch
