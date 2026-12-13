@@ -6,7 +6,7 @@ build:
     go build ./...
 
 lint-dockerfile:
-    docker run --rm --network none --volume "$PWD:/repo:ro" --workdir /repo hadolint/hadolint:v2.16.1-alpine@sha256:852e4609764fec1b365d00938c39b88e985ed0cee41232a0a7650806f785965c hadolint --failure-threshold warning Dockerfile Dockerfile.api
+    uvx --from hadolint-py==2.16.1.0 hadolint --failure-threshold warning Dockerfile Dockerfile.api
 
 links-check:
     lychee --config lychee.toml .

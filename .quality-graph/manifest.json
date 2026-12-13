@@ -273,7 +273,7 @@
       "trigger": "pull-request"
     }
   },
-  "graphDigest": "393dff50bb8293a253f762d1f2d2b46676a8cefcab32b261b2d0a8a42c77daec",
+  "graphDigest": "bc9639e38d20fc31cf5b15c909e881d1317ab2c6a231846663cae3225299a1f9",
   "graphVersion": 0,
   "labels": {
     "enabled": false
@@ -319,7 +319,7 @@
           "error"
         ]
       },
-      "profile": "default",
+      "profile": "graph",
       "result": {
         "adapter": "exit-code"
       },

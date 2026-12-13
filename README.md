@@ -51,7 +51,7 @@ YAML checks use Node.js 24, npm, and uv. Quality Graph validates its generated w
 
 TOML checks use uv to run a pinned version of Taplo.
 
-With Docker running, use `just lint-dockerfile` to lint `Dockerfile` and `Dockerfile.api` with Hadolint. No project images are built.
+With uv installed, use `just lint-dockerfile` to lint `Dockerfile` and `Dockerfile.api` with Hadolint. No project images are built.
 
 Install Lychee 0.24.2 and run `just links-check` to check local references and public URLs across documentation, source, and configuration files.
 
