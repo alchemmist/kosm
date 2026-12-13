@@ -40,6 +40,14 @@
         },
         {
           "checkpoint": {},
+          "id": "dockerfile-lint",
+          "needs": [
+            "graph-entry"
+          ],
+          "operation": "dockerfile-lint"
+        },
+        {
+          "checkpoint": {},
           "id": "lint",
           "needs": [
             "graph-entry"
@@ -190,6 +198,14 @@
         },
         {
           "checkpoint": {},
+          "id": "dockerfile-lint",
+          "needs": [
+            "graph-entry"
+          ],
+          "operation": "dockerfile-lint"
+        },
+        {
+          "checkpoint": {},
           "id": "lint",
           "needs": [
             "graph-entry"
@@ -257,7 +273,7 @@
       "trigger": "pull-request"
     }
   },
-  "graphDigest": "501d9ad3aceb55398da090ef4f493147e5293b62d8ffab3186e025ee235e8af2",
+  "graphDigest": "393dff50bb8293a253f762d1f2d2b46676a8cefcab32b261b2d0a8a42c77daec",
   "graphVersion": 0,
   "labels": {
     "enabled": false
@@ -287,6 +303,30 @@
         "run": "just build"
       },
       "title": "Go build"
+    },
+    "dockerfile-lint": {
+      "diffOnly": false,
+      "env": {},
+      "id": "dockerfile-lint",
+      "policy": {
+        "approvals": {
+          "files": false,
+          "findings": true,
+          "node": false
+        },
+        "blocking": true,
+        "blockingSeverities": [
+          "error"
+        ]
+      },
+      "profile": "default",
+      "result": {
+        "adapter": "exit-code"
+      },
+      "step": {
+        "run": "just lint-dockerfile"
+      },
+      "title": "Dockerfile lint"
     },
     "draft": {
       "diffOnly": false,
