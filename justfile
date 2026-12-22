@@ -23,7 +23,7 @@ install:
     go build -o "$destination/kosm$(go env GOEXE)" ./cmd/kosm-cli
 
 qg *args:
-    uvx --from quality-graph-cli==0.2.7 --with quality-graph-github==0.2.7 qg {{args}}
+    uvx --from quality-graph-cli==0.2.8 --with quality-graph-github==0.2.8 qg {{args}}
 
 lint:
     {{golangci}} run ./...
