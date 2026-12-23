@@ -30,7 +30,7 @@ jobs:
       - name: Collect Validate quality graph result
         id: quality-result
         if: always()
-        uses: alchemmist/quality-graph@f761872f667fac80fdb189fdb2138b21fcf3aaa6
+        uses: alchemmist/quality-graph@6d7bfa5c266b4d44b21d5507e31a9ed166d6c491
         with:
           operation: collect
           node-id: graph-entry
@@ -38,7 +38,7 @@ jobs:
           adapter: exit-code
           report-path: ''
           command-outcome: ${{ steps.quality-command.outcome }}
-          graph-digest: 17d69d4663cfa37d8c16ea4e4e9541c1ab0d9ff66bc737143bdd8486ac9cf36e
+          graph-digest: c1c8db51e9c1e6371526226421335e30b28a73ca729128f9ae8758330d30e90d
           approval-findings: 'true'
           approval-files: 'false'
           approval-node: 'false'
@@ -64,7 +64,7 @@ jobs:
       QG_OPERATION_ID: graph-entry
       QG_NODE_ID: graph-entry
       QG_NODE_TITLE: Validate quality graph
-      QG_GRAPH_DIGEST: 17d69d4663cfa37d8c16ea4e4e9541c1ab0d9ff66bc737143bdd8486ac9cf36e
+      QG_GRAPH_DIGEST: c1c8db51e9c1e6371526226421335e30b28a73ca729128f9ae8758330d30e90d
   build:
     name: Go build
     runs-on: ubuntu-latest
@@ -86,7 +86,7 @@ jobs:
       - name: Collect Go build result
         id: quality-result
         if: always()
-        uses: alchemmist/quality-graph@f761872f667fac80fdb189fdb2138b21fcf3aaa6
+        uses: alchemmist/quality-graph@6d7bfa5c266b4d44b21d5507e31a9ed166d6c491
         with:
           operation: collect
           node-id: build
@@ -94,7 +94,7 @@ jobs:
           adapter: exit-code
           report-path: ''
           command-outcome: ${{ steps.quality-command.outcome }}
-          graph-digest: 17d69d4663cfa37d8c16ea4e4e9541c1ab0d9ff66bc737143bdd8486ac9cf36e
+          graph-digest: c1c8db51e9c1e6371526226421335e30b28a73ca729128f9ae8758330d30e90d
           approval-findings: 'true'
           approval-files: 'false'
           approval-node: 'false'
@@ -122,7 +122,7 @@ jobs:
       QG_OPERATION_ID: build
       QG_NODE_ID: build
       QG_NODE_TITLE: Go build
-      QG_GRAPH_DIGEST: 17d69d4663cfa37d8c16ea4e4e9541c1ab0d9ff66bc737143bdd8486ac9cf36e
+      QG_GRAPH_DIGEST: c1c8db51e9c1e6371526226421335e30b28a73ca729128f9ae8758330d30e90d
   lint:
     name: Go lint
     runs-on: ubuntu-latest
@@ -144,7 +144,7 @@ jobs:
       - name: Collect Go lint result
         id: quality-result
         if: always()
-        uses: alchemmist/quality-graph@f761872f667fac80fdb189fdb2138b21fcf3aaa6
+        uses: alchemmist/quality-graph@6d7bfa5c266b4d44b21d5507e31a9ed166d6c491
         with:
           operation: collect
           node-id: lint
@@ -152,7 +152,7 @@ jobs:
           adapter: exit-code
           report-path: ''
           command-outcome: ${{ steps.quality-command.outcome }}
-          graph-digest: 17d69d4663cfa37d8c16ea4e4e9541c1ab0d9ff66bc737143bdd8486ac9cf36e
+          graph-digest: c1c8db51e9c1e6371526226421335e30b28a73ca729128f9ae8758330d30e90d
           approval-findings: 'true'
           approval-files: 'false'
           approval-node: 'false'
@@ -180,7 +180,7 @@ jobs:
       QG_OPERATION_ID: lint
       QG_NODE_ID: lint
       QG_NODE_TITLE: Go lint
-      QG_GRAPH_DIGEST: 17d69d4663cfa37d8c16ea4e4e9541c1ab0d9ff66bc737143bdd8486ac9cf36e
+      QG_GRAPH_DIGEST: c1c8db51e9c1e6371526226421335e30b28a73ca729128f9ae8758330d30e90d
   test:
     name: Go tests
     runs-on: ubuntu-latest
@@ -202,7 +202,7 @@ jobs:
       - name: Collect Go tests result
         id: quality-result
         if: always()
-        uses: alchemmist/quality-graph@f761872f667fac80fdb189fdb2138b21fcf3aaa6
+        uses: alchemmist/quality-graph@6d7bfa5c266b4d44b21d5507e31a9ed166d6c491
         with:
           operation: collect
           node-id: test
@@ -210,7 +210,7 @@ jobs:
           adapter: exit-code
           report-path: ''
           command-outcome: ${{ steps.quality-command.outcome }}
-          graph-digest: 17d69d4663cfa37d8c16ea4e4e9541c1ab0d9ff66bc737143bdd8486ac9cf36e
+          graph-digest: c1c8db51e9c1e6371526226421335e30b28a73ca729128f9ae8758330d30e90d
           approval-findings: 'true'
           approval-files: 'false'
           approval-node: 'false'
@@ -238,7 +238,7 @@ jobs:
       QG_OPERATION_ID: test
       QG_NODE_ID: test
       QG_NODE_TITLE: Go tests
-      QG_GRAPH_DIGEST: 17d69d4663cfa37d8c16ea4e4e9541c1ab0d9ff66bc737143bdd8486ac9cf36e
+      QG_GRAPH_DIGEST: c1c8db51e9c1e6371526226421335e30b28a73ca729128f9ae8758330d30e90d
   format:
     name: Go formatting
     runs-on: ubuntu-latest
@@ -260,7 +260,7 @@ jobs:
       - name: Collect Go formatting result
         id: quality-result
         if: always()
-        uses: alchemmist/quality-graph@f761872f667fac80fdb189fdb2138b21fcf3aaa6
+        uses: alchemmist/quality-graph@6d7bfa5c266b4d44b21d5507e31a9ed166d6c491
         with:
           operation: collect
           node-id: format
@@ -268,7 +268,7 @@ jobs:
           adapter: exit-code
           report-path: ''
           command-outcome: ${{ steps.quality-command.outcome }}
-          graph-digest: 17d69d4663cfa37d8c16ea4e4e9541c1ab0d9ff66bc737143bdd8486ac9cf36e
+          graph-digest: c1c8db51e9c1e6371526226421335e30b28a73ca729128f9ae8758330d30e90d
           approval-findings: 'true'
           approval-files: 'false'
           approval-node: 'false'
@@ -296,4 +296,4 @@ jobs:
       QG_OPERATION_ID: format
       QG_NODE_ID: format
       QG_NODE_TITLE: Go formatting
-      QG_GRAPH_DIGEST: 17d69d4663cfa37d8c16ea4e4e9541c1ab0d9ff66bc737143bdd8486ac9cf36e
+      QG_GRAPH_DIGEST: c1c8db51e9c1e6371526226421335e30b28a73ca729128f9ae8758330d30e90d
