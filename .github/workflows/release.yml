@@ -30,7 +30,7 @@ jobs:
       - name: Collect Validate quality graph (graph-entry) result
         id: quality-result
         if: always()
-        uses: alchemmist/quality-graph@8c0ef29e3de49a9511f4ec391621e3e66d19316e
+        uses: alchemmist/quality-graph@7f365677342b2b81ac66931a159fb13859f7c1d0
         with:
           operation: collect
           node-id: graph-entry
@@ -38,7 +38,7 @@ jobs:
           adapter: exit-code
           report-path: ''
           command-outcome: ${{ steps.quality-command.outcome }}
-          graph-digest: d8389c7071c0add24b6bbbfa3068661899d09e5e3841e32f1ef7d13dd7620a62
+          graph-digest: d60e68b5848da473f7be58620ca6b8efebaa0e86e9636e5293b4ed78ec0036f6
           approval-findings: 'false'
           approval-files: 'false'
           approval-node: 'false'
@@ -65,7 +65,7 @@ jobs:
       QG_OPERATION_ID: release-graph-entry
       QG_NODE_ID: graph-entry
       QG_NODE_TITLE: Validate quality graph (graph-entry)
-      QG_GRAPH_DIGEST: d8389c7071c0add24b6bbbfa3068661899d09e5e3841e32f1ef7d13dd7620a62
+      QG_GRAPH_DIGEST: d60e68b5848da473f7be58620ca6b8efebaa0e86e9636e5293b4ed78ec0036f6
   lint:
     name: Go lint (lint)
     runs-on: ubuntu-latest
@@ -87,7 +87,7 @@ jobs:
       - name: Collect Go lint (lint) result
         id: quality-result
         if: always()
-        uses: alchemmist/quality-graph@8c0ef29e3de49a9511f4ec391621e3e66d19316e
+        uses: alchemmist/quality-graph@7f365677342b2b81ac66931a159fb13859f7c1d0
         with:
           operation: collect
           node-id: lint
@@ -95,7 +95,7 @@ jobs:
           adapter: exit-code
           report-path: ''
           command-outcome: ${{ steps.quality-command.outcome }}
-          graph-digest: d8389c7071c0add24b6bbbfa3068661899d09e5e3841e32f1ef7d13dd7620a62
+          graph-digest: d60e68b5848da473f7be58620ca6b8efebaa0e86e9636e5293b4ed78ec0036f6
           approval-findings: 'false'
           approval-files: 'false'
           approval-node: 'false'
@@ -124,7 +124,7 @@ jobs:
       QG_OPERATION_ID: release-lint
       QG_NODE_ID: lint
       QG_NODE_TITLE: Go lint (lint)
-      QG_GRAPH_DIGEST: d8389c7071c0add24b6bbbfa3068661899d09e5e3841e32f1ef7d13dd7620a62
+      QG_GRAPH_DIGEST: d60e68b5848da473f7be58620ca6b8efebaa0e86e9636e5293b4ed78ec0036f6
   test:
     name: Go tests (test)
     runs-on: ubuntu-latest
@@ -146,7 +146,7 @@ jobs:
       - name: Collect Go tests (test) result
         id: quality-result
         if: always()
-        uses: alchemmist/quality-graph@8c0ef29e3de49a9511f4ec391621e3e66d19316e
+        uses: alchemmist/quality-graph@7f365677342b2b81ac66931a159fb13859f7c1d0
         with:
           operation: collect
           node-id: test
@@ -154,7 +154,7 @@ jobs:
           adapter: exit-code
           report-path: ''
           command-outcome: ${{ steps.quality-command.outcome }}
-          graph-digest: d8389c7071c0add24b6bbbfa3068661899d09e5e3841e32f1ef7d13dd7620a62
+          graph-digest: d60e68b5848da473f7be58620ca6b8efebaa0e86e9636e5293b4ed78ec0036f6
           approval-findings: 'false'
           approval-files: 'false'
           approval-node: 'false'
@@ -183,7 +183,7 @@ jobs:
       QG_OPERATION_ID: release-test
       QG_NODE_ID: test
       QG_NODE_TITLE: Go tests (test)
-      QG_GRAPH_DIGEST: d8389c7071c0add24b6bbbfa3068661899d09e5e3841e32f1ef7d13dd7620a62
+      QG_GRAPH_DIGEST: d60e68b5848da473f7be58620ca6b8efebaa0e86e9636e5293b4ed78ec0036f6
   draft:
     name: Draft GitHub release
     runs-on: ubuntu-latest
@@ -207,7 +207,7 @@ jobs:
       - name: Collect Draft GitHub release result
         id: quality-result
         if: always()
-        uses: alchemmist/quality-graph@8c0ef29e3de49a9511f4ec391621e3e66d19316e
+        uses: alchemmist/quality-graph@7f365677342b2b81ac66931a159fb13859f7c1d0
         with:
           operation: collect
           node-id: draft
@@ -215,7 +215,7 @@ jobs:
           adapter: exit-code
           report-path: ''
           command-outcome: ${{ job.status }}
-          graph-digest: d8389c7071c0add24b6bbbfa3068661899d09e5e3841e32f1ef7d13dd7620a62
+          graph-digest: d60e68b5848da473f7be58620ca6b8efebaa0e86e9636e5293b4ed78ec0036f6
           approval-findings: 'false'
           approval-files: 'false'
           approval-node: 'false'
@@ -245,7 +245,7 @@ jobs:
       QG_OPERATION_ID: draft
       QG_NODE_ID: draft
       QG_NODE_TITLE: Draft GitHub release
-      QG_GRAPH_DIGEST: d8389c7071c0add24b6bbbfa3068661899d09e5e3841e32f1ef7d13dd7620a62
+      QG_GRAPH_DIGEST: d60e68b5848da473f7be58620ca6b8efebaa0e86e9636e5293b4ed78ec0036f6
   release-notes:
     name: Summarize release notes
     runs-on: ubuntu-latest
@@ -268,7 +268,7 @@ jobs:
       - name: Collect Summarize release notes result
         id: quality-result
         if: always()
-        uses: alchemmist/quality-graph@8c0ef29e3de49a9511f4ec391621e3e66d19316e
+        uses: alchemmist/quality-graph@7f365677342b2b81ac66931a159fb13859f7c1d0
         with:
           operation: collect
           node-id: release-notes
@@ -276,7 +276,7 @@ jobs:
           adapter: exit-code
           report-path: ''
           command-outcome: ${{ job.status }}
-          graph-digest: d8389c7071c0add24b6bbbfa3068661899d09e5e3841e32f1ef7d13dd7620a62
+          graph-digest: d60e68b5848da473f7be58620ca6b8efebaa0e86e9636e5293b4ed78ec0036f6
           approval-findings: 'false'
           approval-files: 'false'
           approval-node: 'false'
@@ -305,4 +305,4 @@ jobs:
       QG_OPERATION_ID: release-notes
       QG_NODE_ID: release-notes
       QG_NODE_TITLE: Summarize release notes
-      QG_GRAPH_DIGEST: d8389c7071c0add24b6bbbfa3068661899d09e5e3841e32f1ef7d13dd7620a62
+      QG_GRAPH_DIGEST: d60e68b5848da473f7be58620ca6b8efebaa0e86e9636e5293b4ed78ec0036f6
